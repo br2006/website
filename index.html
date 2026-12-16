@@ -76,22 +76,37 @@
       color: #153a6b;
     }
 
+    /* Page width: fixed-feel column that grows on large screens */
+    .header-inner, .nav-inner, .layout, footer {
+      width: 94%;
+      max-width: 1200px;
+    }
+
+    /* Desktop: two columns that each flow on their own (no gaps between rows)
+         wide:   About, Qualifications, Interests, Lab Reports
+         narrow: Presentations, At a Glance, Contact, Certificates */
     .layout {
-      width: 960px;
       margin: 20px auto 40px auto;
-      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); /* minmax(0,…) lets columns shrink on small screens */
+      column-gap: 20px;
+      align-items: start;
     }
 
-    .main {
-      width: 640px;
-      float: left;
-      padding-right: 20px;
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); /* min(…,100%) stops overflow on phones */
+      gap: 12px;
     }
 
-    .sidebar {
-      width: 300px;
-      float: right;
+    /* Cards in a row share one height; links sit at the bottom even when a title wraps */
+    .reports-grid .report {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
     }
+
+    .reports-grid .report h3 { flex: 1; }
 
     .box {
       border: 1px solid #d4d4d4;
@@ -159,7 +174,7 @@
 
     .report .pdf-preview {
       width: 100%;
-      height: 260px;
+      height: 300px;
       border: 0;
       display: block;
       background: #ffffff;
@@ -207,7 +222,6 @@
     }
 
     footer {
-      width: 960px;
       margin: 0 auto 30px auto;
       border-top: 1px solid #d8d8d8;
       padding-top: 12px;
@@ -221,15 +235,14 @@
       color: #7a7a7a;
     }
 
+    /* Mobile / narrow: one column, wide column first then the sidebar */
     @media (max-width: 980px) {
-      .wrapper, .header-inner, .nav-inner, .layout, footer {
+      .header-inner, .nav-inner, .layout, footer {
         width: 92%;
       }
 
-      .main, .sidebar {
-        float: none;
-        width: 100%;
-        padding-right: 0;
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
     /* Keep all box content from spilling out */
@@ -240,7 +253,7 @@
   /* Responsive grid for certificates */
   .certificates-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); /* large: one per row in the sidebar */
     gap: 12px;
     align-items: start;
   }
@@ -315,7 +328,7 @@
 
       <section class="box" id="reports">
         <h2>Lab Reports</h2>
-        <div class="box-content">
+        <div class="box-content reports-grid">
           <div class="report">
             <h3>Interferometry</h3>
             <iframe class="pdf-preview" src="actual_interferometry_yr_2.pdf"></iframe>
@@ -335,7 +348,7 @@
           </div>
 
           <div class="report">
-            <h3>Advanced Electronics - Phase Locked Loop</h3>
+            <h3>Phase Locked Loop</h3>
             <iframe class="pdf-preview" src="Advanced_electronics.pdf"></iframe>
             <div class="report-links">
               <a href="Advanced_electronics.pdf" target="_blank">Open PDF</a>
@@ -345,7 +358,9 @@
 
         </div>
       </section>
+    </main>
 
+    <aside class="sidebar">
       <section class="box" id="presentations">
         <h2>Presentations</h2>
         <div class="box-content">
@@ -358,9 +373,7 @@
           </div>
         </div>
       </section>
-    </main>
 
-    <aside class="sidebar">
       <section class="box">
         <h2>At a Glance</h2>
         <div class="box-content">
@@ -385,14 +398,12 @@
         </div>
       </section>
 
-      <section class="box">
-        <section class="box" id="certificates">
-          <h2>Certificates and posters</h2>
-          <div class="box-content certificates-grid">
-            <img src="nsupa.png" alt="Certificate 1">            
-            <img src="pendulum.png" alt="Certificate 2">            
-          </div>
-        </section>
+      <section class="box" id="certificates">
+        <h2>Certificates and posters</h2>
+        <div class="box-content certificates-grid">
+          <img src="nsupa.png" alt="Certificate 1">
+          <img src="pendulum.png" alt="Certificate 2">
+        </div>
       </section>
       
     </aside>
